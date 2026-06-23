@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Are Root Words? Quiz</title>
+<style>
+  :root{--green:#4caf50;--green-dark:#388e3c;--red:#e53935;--blue:#1976d2;--bg:#f0f4f8;--card:#ffffff;--text:#1a1a2e;--muted:#607d8b;--radius:14px;--shadow:0 4px 18px rgba(0,0,0,0.10);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:24px 12px 40px;}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);width:100%;max-width:480px;padding:28px 24px;}
+  .brand{text-align:center;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+  .menu-title{text-align:center;font-size:22px;font-weight:800;color:var(--text);margin-bottom:6px;line-height:1.3;}
+  .menu-sub{text-align:center;font-size:13px;color:var(--muted);margin-bottom:22px;}
+  .section-btn{display:block;width:100%;padding:14px 18px;border:none;border-radius:var(--radius);font-size:14px;font-weight:700;cursor:pointer;margin-bottom:10px;text-align:left;transition:transform 0.15s,box-shadow 0.15s;}
+  .section-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+  .section-btn .sec-label{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0.7;display:block;margin-bottom:2px;}
+  .s1{background:#e8f5e9;color:#2e7d32;}
+  .s2{background:#e3f2fd;color:#1565c0;}
+  .s3{background:#fff8e1;color:#e65100;}
+  .s4{background:#fce4ec;color:#880e4f;}
+  .s5{background:#f3e5f5;color:#6a1b9a;}
+  .s6{background:#e0f2f1;color:#00695c;}
+  .s7{background:#fff3e0;color:#bf360c;}
+  .s8{background:#e8eaf6;color:#283593;}
+  .s9{background:#e0f7fa;color:#006064;}
+  .s10{background:#efebe9;color:#4e342e;}
+  .s11{background:#fafafa;color:#455a64;}
+  .s12{background:#f9fbe7;color:#558b2f;}
+  .s13{background:#ede7f6;color:#4527a0;}
+  /* MASTERY — distinct purple gradient card */
+  .s-mastery{background:linear-gradient(135deg,#7b1fa2,#4a148c);color:#fff;}
+  .s-mastery .sec-label{opacity:0.85;}
+  .menu-tip{text-align:center;font-size:12px;color:var(--muted);margin-top:10px;}
+  .quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+  .quiz-section-name{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);}
+  .exit-btn{background:#fff0f0;border:1.5px solid #ef9a9a;border-radius:8px;padding:5px 13px;font-size:12px;color:#c62828;cursor:pointer;font-weight:700;transition:background 0.15s;}
+  .exit-btn:hover{background:#ef9a9a;border-color:#c62828;color:#b71c1c;}
+  .progress-bar-bg{height:6px;background:#e0e0e0;border-radius:3px;margin-bottom:20px;overflow:hidden;}
+  .progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--green),#81c784);border-radius:3px;transition:width 0.4s;}
+  .stats-bar{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+  .stat-pill{background:#f7f9fc;border:1.5px solid #e0e0e0;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--muted);}
+  .q-count{font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600;}
+  .q-text{font-size:16px;font-weight:700;line-height:1.5;margin-bottom:20px;}
+  .options{display:flex;flex-direction:column;gap:10px;}
+  .opt-btn{background:#f7f9fc;border:2px solid #e0e0e0;border-radius:10px;padding:13px 16px;font-size:14px;text-align:left;cursor:pointer;color:var(--text);font-weight:500;transition:border-color 0.15s,background 0.15s;line-height:1.4;}
+  .opt-btn:hover:not(:disabled){border-color:var(--green);background:#e8f5e9;}
+  .opt-btn.correct{background:#e8f5e9;border-color:var(--green);color:#2e7d32;font-weight:700;}
+  .opt-btn.wrong{background:#ffebee;border-color:var(--red);color:var(--red);}
+  .opt-btn:disabled{cursor:default;}
+  .hint-row{display:flex;align-items:center;gap:10px;margin-top:16px;}
+  .hint-btn{background:none;border:1.5px solid #f9a825;color:#e65100;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;}
+  .hint-btn:hover{background:#fff8e1;}
+  .hint-text{font-size:13px;color:#e65100;font-style:italic;display:none;}
+  .feedback{margin-top:16px;padding:12px 14px;border-radius:10px;font-size:14px;font-weight:600;display:none;}
+  .feedback.correct{background:#e8f5e9;color:#2e7d32;}
+  .feedback.wrong{background:#ffebee;color:#c62828;}
+  .next-btn{display:none;margin-top:18px;width:100%;padding:14px;background:var(--green);color:white;border:none;border-radius:var(--radius);font-size:15px;font-weight:700;cursor:pointer;}
+  .next-btn:hover{background:var(--green-dark);}
+  .end-screen{text-align:center;}
+  .trophy{font-size:56px;margin-bottom:8px;}
+  .stars-row{display:flex;justify-content:center;gap:6px;margin-bottom:14px;min-height:36px;}
+  .star{font-size:28px;opacity:0;transform:scale(0.3);transition:opacity 0.35s,transform 0.35s;}
+  .star.pop{opacity:1;transform:scale(1);}
+  .end-title{font-size:22px;font-weight:800;margin-bottom:6px;}
+  .end-sub{font-size:14px;color:var(--muted);margin-bottom:22px;}
+  .score-pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:24px;}
+  .score-pill{background:#f7f9fc;border:2px solid #e0e0e0;border-radius:20px;padding:8px 16px;font-size:13px;font-weight:700;}
+  .score-pill.pts{border-color:var(--green);color:#2e7d32;}
+  .score-pill.correct-pill{border-color:#43a047;}
+  .score-pill.wrong-pill{border-color:var(--red);color:var(--red);}
+  .score-pill.pct{border-color:var(--blue);color:var(--blue);}
+  .end-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;}
+  .end-btn{padding:12px 22px;border-radius:var(--radius);font-size:14px;font-weight:700;cursor:pointer;border:none;transition:transform 0.15s;}
+  .end-btn:hover{transform:translateY(-2px);}
+  .end-btn.primary{background:var(--green);color:white;}
+  .end-btn.secondary{background:#e3f2fd;color:var(--blue);}
+  .encourage-icon{font-size:52px;margin-bottom:10px;}
+  .review-box{background:#fafafa;border:1.5px solid #ddd;border-radius:var(--radius);padding:18px 20px 20px;margin-top:4px;text-align:left;}
+  .review-box-notice{font-size:12px;font-weight:700;color:#555;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+  .review-box h3{font-size:15px;font-weight:800;margin-bottom:10px;color:#1a1a2e;line-height:1.4;}
+  .review-box p{font-size:13px;color:#555;margin-bottom:10px;line-height:1.6;}
+  .review-box p:last-of-type{margin-bottom:16px;}
+  .review-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+  .review-btn{padding:11px 20px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:none;text-decoration:none;display:inline-block;transition:transform 0.15s;}
+  .review-btn:hover{transform:translateY(-1px);}
+  .review-btn.etsy{background:#1a1a2e;color:white;width:100%;text-align:center;}
+  .review-btn.amazon{background:#1a1a2e;color:white;text-align:center;}
+</style>
+</head>
+<body>
+<div class="card" id="app"></div>
+<script>
+const urlParams=new URLSearchParams(window.location.search);
+const srcParam=urlParams.get('src');
+const PAPERBACK_ASIN='B0GKX1M93J';
+const HARDCOVER_ASIN='B0GKFSPLYL';
+
+const sections=[
+  {
+    id:1,name:'Section 1.1',title:'Latin Root: port (carry)',color:'s1',
+    questions:[
+      {q:'Trucks ______ goods from factories to stores.',options:['portable','transport','porter','export'],answer:1,hint:'port = carry; transport = carry across.'},
+      {q:'My ______ radio can go to the park with us.',options:['transport','import','portable','porter'],answer:2,hint:'portable = able to be carried.'},
+      {q:'The hotel ______ helped with our suitcases.',options:['porter','export','portable','transport'],answer:0,hint:'A porter is a person who carries luggage.'},
+      {q:'Our country will ______ bananas from Ecuador.',options:['transport','import','porter','export'],answer:1,hint:'import = carry IN from another country.'},
+      {q:'Farmers ______ corn to other countries.',options:['export','portable','porter','import'],answer:0,hint:'export = carry OUT to another country.'},
+      {q:'What does the root "port" mean?',options:['look','write','carry','far'],answer:2,hint:'port comes from Latin "portare" = to carry.'},
+      {q:'Which word means "able to be carried"?',options:['porter','transport','export','portable'],answer:3,hint:'portable = port (carry) + able.'},
+      {q:'Which sentence uses the word "porter" correctly?',options:['The porter drove the bus.','The porter carried our suitcases to the room.','The porter flew the plane.','The porter sold tickets.'],answer:1,hint:'A porter carries luggage for guests.'},
+      {q:'Which word means "to carry goods OUT to another country"?',options:['import','transport','export','portable'],answer:2,hint:'ex- = out + port = carry out.'},
+      {q:'Which word means "to carry goods IN from another country"?',options:['export','import','portable','porter'],answer:1,hint:'im- = in + port = carry in.'},
+    ]
+  },
+  {
+    id:2,name:'Section 1.2',title:'Latin Root: spect (look)',color:'s2',
+    questions:[
+      {q:'The circus performance was a colorful ______.',options:['spectacle','perspective','respect','inspector'],answer:0,hint:'spectacle = something spectacular to look at.'},
+      {q:'Good friends ______ each other\'s feelings.',options:['inspect','spectacle','respect','spectator'],answer:2,hint:'respect = to look up to someone.'},
+      {q:'The principal will ______ the playground for safety.',options:['export','respect','inspect','spectator'],answer:2,hint:'inspect = to look carefully at something.'},
+      {q:'From a frog\'s ______, the pond looks huge!',options:['spectator','perspective','spectacle','inspect'],answer:1,hint:'perspective = the way you look at something.'},
+      {q:'Each ______ at the concert had a ticket.',options:['spectator','transport','spectacle','perspective'],answer:0,hint:'spectator = someone who looks at/watches an event.'},
+      {q:'What does the root "spect" mean?',options:['carry','write','look','far'],answer:2,hint:'spect comes from Latin "spectare" = to look.'},
+      {q:'Which sentence uses "inspect" correctly?',options:['I will inspect my homework for spelling errors.','I will inspect the cookies by eating them all.','I will inspect the bus by riding it.','I will inspect the sun by looking away.'],answer:0,hint:'inspect = to look carefully and check.'},
+      {q:'Which word means "a person who watches an event"?',options:['perspective','spectacle','spectator','respect'],answer:2,hint:'spectator = spect (look) + ator (person who does).'},
+      {q:'Which word means "a point of view or way of seeing"?',options:['inspect','spectacle','spectator','perspective'],answer:3,hint:'perspective = the angle from which you look at things.'},
+      {q:'A detective carefully ______ the crime scene for clues.',options:['respects','transports','exports','inspects'],answer:3,hint:'inspect = to look at very carefully.'},
+    ]
+  },
+  {
+    id:3,name:'Section 1.3',title:'Latin Root: struct (build)',color:'s3',
+    questions:[
+      {q:'The company plans to ______ a new office building.',options:['destruct','construct','instruct','obstruct'],answer:1,hint:'construct = build together.'},
+      {q:'The teacher will ______ the class on the new topic.',options:['obstruct','instruct','destruct','construct'],answer:1,hint:'instruct = build knowledge into someone.'},
+      {q:'The old castle is a historic ______.',options:['structure','destruct','obstruct','instruct'],answer:0,hint:'structure = something that has been built.'},
+      {q:'A parked car can ______ the driveway.',options:['reconstruct','obstruct','construct','instruct'],answer:1,hint:'obstruct = to block; to build a barrier against.'},
+      {q:'The video game allows you to ______ your character\'s house.',options:['destruct','structure','construct','instruct'],answer:2,hint:'construct = to build.'},
+      {q:'What does the root "struct" mean?',options:['carry','build','look','write'],answer:1,hint:'struct comes from Latin "struere" = to build.'},
+      {q:'Which sentence uses "structure" correctly?',options:['The teacher gave us a structure by watching TV.','The Empire State Building is a tall structure in New York City.','The structure ran fast down the hall.','The structure ate lunch with us.'],answer:1,hint:'A structure is something that has been built.'},
+      {q:'Which word means "to build again"?',options:['obstruct','instruct','destruct','reconstruct'],answer:3,hint:'re- = again + struct = build again.'},
+      {q:'The workers will ______ a new playground in the park.',options:['destruct','obstruct','instruct','construct'],answer:3,hint:'construct = to build.'},
+      {q:'Which word means "to teach or give directions"?',options:['obstruct','construct','instruct','destruct'],answer:2,hint:'instruct = to build knowledge in someone.'},
+    ]
+  },
+  {
+    id:4,name:'Section 1.4',title:'Latin Root: scrib/script (write)',color:'s4',
+    questions:[
+      {q:'The nurse read the doctor\'s ______ carefully.',options:['inscription','prescription','scribble','script'],answer:1,hint:'prescription = something written before (for medicine).'},
+      {q:'The author will ______ the setting in great detail.',options:['script','describe','inscription','scribble'],answer:1,hint:'describe = to write or tell about something.'},
+      {q:'The wedding ring had a loving ______ inside.',options:['prescription','scribble','inscription','script'],answer:2,hint:'inscription = words written ON something.'},
+      {q:'The movie director changed the ______ at the last minute.',options:['inscription','describe','script','prescription'],answer:2,hint:'script = the written text of a play or movie.'},
+      {q:'Don\'t ______ on your test paper, write neatly!',options:['describe','prescription','script','scribble'],answer:3,hint:'scribble = to write quickly and messily.'},
+      {q:'What does the root "scrib/script" mean?',options:['carry','look','build','write'],answer:3,hint:'scrib/script comes from Latin "scribere" = to write.'},
+      {q:'Which word means "a written order for medicine"?',options:['inscription','script','prescription','describe'],answer:2,hint:'pre- = before + script = written before = prescription.'},
+      {q:'Which word means "words written or carved onto something"?',options:['scribble','prescription','describe','inscription'],answer:3,hint:'in- = in/on + script = written on = inscription.'},
+      {q:'I always ______ my notes in a hurry during class.',options:['describe','inscribe','prescribe','scribble'],answer:3,hint:'scribble = to write fast and messily.'},
+      {q:'The actor forgot some lines from the ______.',options:['prescription','inscription','scribble','script'],answer:3,hint:'script = the written text actors follow.'},
+    ]
+  },
+  {
+    id:5,name:'Section 1.5',title:'Latin Root: tract (pull/drag)',color:'s5',
+    questions:[
+      {q:'The bright light will ______ moths at night.',options:['subtract','attract','tractor','contract'],answer:1,hint:'attract = to pull toward.'},
+      {q:'The student tried not to ______ the class during the test.',options:['contract','distract','subtract','tractor'],answer:1,hint:'distract = to pull attention away.'},
+      {q:'The construction company uses a ______ to move dirt.',options:['attract','tractor','contract','distract'],answer:1,hint:'tractor = a machine that pulls/drags things.'},
+      {q:'In the equation, you must ______ five from ten.',options:['subtract','contract','distract','attract'],answer:0,hint:'subtract = to pull/take away a number.'},
+      {q:'The two countries made a ______ to help each other.',options:['distract','attract','contract','tractor'],answer:2,hint:'contract = a written agreement that pulls two parties together.'},
+      {q:'What does the root "tract" mean?',options:['write','build','pull or drag','carry'],answer:2,hint:'tract comes from Latin "trahere" = to pull or drag.'},
+      {q:'Which sentence uses "tractor" correctly?',options:['The tractor flew in the sky.','The tractor pulled the plow through the field.','The tractor swam across the river.','The tractor wrote a letter.'],answer:1,hint:'A tractor pulls farm equipment.'},
+      {q:'Which word means "to pull numbers away in math"?',options:['attract','tractor','distract','subtract'],answer:3,hint:'sub- = under/away + tract = pull away.'},
+      {q:'The magnet will ______ metal objects toward it.',options:['subtract','distract','contract','attract'],answer:3,hint:'attract = to pull toward.'},
+      {q:'Which word means "to pull someone\'s attention away"?',options:['attract','subtract','distract','contract'],answer:2,hint:'dis- = away + tract = pull away.'},
+    ]
+  },
+  {
+    id:6,name:'Section 2.1',title:'Greek Root: tele (far)',color:'s6',
+    questions:[
+      {q:'My dad\'s new _______ has a very big screen.',options:['telescope','telegram','telephone','television'],answer:3,hint:'television = tele (far) + vision (see) = see from far.'},
+      {q:'We looked at Saturn\'s rings through a powerful _______.',options:['telephone','telegram','television','telescope'],answer:3,hint:'telescope = tele (far) + scope (look) = look far.'},
+      {q:'Can I use the _______ to call Mom at work?',options:['telescope','telegram','television','telephone'],answer:3,hint:'telephone = tele (far) + phone (sound) = sound from far.'},
+      {q:'The museum had an old _______ from the year 1920.',options:['television','telescope','telephone','telegram'],answer:3,hint:'telegram = an old-fashioned message sent far away.'},
+      {q:'In the game, my character can _______ behind the enemy.',options:['telephone','telegram','teleport','television'],answer:2,hint:'teleport = tele (far) + port (carry) = carry far instantly.'},
+      {q:'What does the root "tele" mean?',options:['write','far','small','life'],answer:1,hint:'tele comes from Greek meaning far or distant.'},
+      {q:'Which word means "a tool to see objects that are far away"?',options:['telephone','television','telegram','telescope'],answer:3,hint:'tele (far) + scope (look) = telescope.'},
+      {q:'Scientists use a ______ to study stars millions of miles away.',options:['telegram','television','telephone','telescope'],answer:3,hint:'A telescope lets you see things far away in space.'},
+      {q:'Before cell phones, people sent a ______ for important news.',options:['telescope','teleport','telegram','television'],answer:2,hint:'telegram = a written message sent far away by wire.'},
+      {q:'Which word uses the root "tele" correctly?',options:['telebook','telepen','telework','telescope'],answer:3,hint:'Telescope is a real word — tele (far) + scope (look).'},
+    ]
+  },
+  {
+    id:7,name:'Section 2.2',title:'Greek Root: graph (write)',color:'s7',
+    questions:[
+      {q:'The author wrote a long ______ about the scientist\'s life.',options:['photograph','biography','telegraph','paragraph'],answer:1,hint:'biography = bio (life) + graph (write) = written life story.'},
+      {q:'My mom keeps a special ______ from her favorite actor.',options:['paragraph','autograph','telegraph','biography'],answer:1,hint:'autograph = auto (self) + graph (write) = self-written signature.'},
+      {q:'We looked at an old ______ of our town from 1900.',options:['biography','autograph','paragraph','photograph'],answer:3,hint:'photograph = photo (light) + graph (write) = picture made with light.'},
+      {q:'The ______ we found showed how a message machine worked.',options:['biography','paragraph','telegraph','autograph'],answer:2,hint:'telegraph = tele (far) + graph (write) = write from far.'},
+      {q:'Start a new ______ when you change topics in your essay.',options:['autograph','photograph','biography','paragraph'],answer:3,hint:'paragraph = para (beside) + graph (write) = a section of writing.'},
+      {q:'What does the root "graph" mean?',options:['carry','far','write','look'],answer:2,hint:'graph comes from Greek "graphein" = to write.'},
+      {q:'Which word means "the story of someone\'s life, written by another person"?',options:['autograph','paragraph','biography','photograph'],answer:2,hint:'bio (life) + graph (write) = biography.'},
+      {q:'Which word means "a person\'s own signature"?',options:['biography','autograph','telegraph','paragraph'],answer:1,hint:'auto (self) + graph (write) = autograph.'},
+      {q:'We framed a ______ of our first day of school.',options:['autograph','biography','paragraph','photograph'],answer:3,hint:'photograph = picture made using light.'},
+      {q:'Which word uses "graph" to mean "write from far"?',options:['biography','photograph','telegraph','autograph'],answer:2,hint:'tele (far) + graph (write) = telegraph.'},
+    ]
+  },
+  {
+    id:8,name:'Section 2.3',title:'Greek Root: photo (light)',color:'s8',
+    questions:[
+      {q:'The class learned how ________ helps plants grow.',options:['photocopy','photon','photogenic','photosynthesis'],answer:3,hint:'photosynthesis = photo (light) + synthesis (putting together).'},
+      {q:'I keep a special ________ of my best friend in my locker.',options:['photon','photocopy','photosynthesis','photograph'],answer:3,hint:'photograph = photo (light) + graph (write) = picture made with light.'},
+      {q:'Please ask the office for a ________ of the schedule.',options:['photogenic','photon','photocopy','photograph'],answer:2,hint:'photocopy = a copy made using light.'},
+      {q:'Light is made of tiny particles called ________.',options:['photographs','photosynthesis','photogenic','photons'],answer:3,hint:'photon = a tiny particle of light.'},
+      {q:'My little sister is very ________ and loves taking selfies.',options:['photocopy','photon','photogenic','photosynthesis'],answer:2,hint:'photogenic = looking good in photographs.'},
+      {q:'What does the root "photo" mean?',options:['write','far','look','light'],answer:3,hint:'photo comes from Greek "phos/photos" = light.'},
+      {q:'Which word means "a copy made using light and a machine"?',options:['photograph','photon','photocopy','photosynthesis'],answer:2,hint:'photo (light) + copy = a copy made with light.'},
+      {q:'Which word means "how plants use light to make food"?',options:['photogenic','photon','photograph','photosynthesis'],answer:3,hint:'photosynthesis = photo (light) + synthesis (making).'},
+      {q:'We hung a family ________ on the wall.',options:['photosynthesis','photocopy','photon','photograph'],answer:3,hint:'photograph = picture written with light.'},
+      {q:'Which sentence uses "photosynthesis" correctly?',options:['My camera uses photosynthesis to take pictures.','Plants use photosynthesis to make food from sunlight.','I used photosynthesis to copy the worksheet.','The tiny photosynthesis lit up the room.'],answer:1,hint:'Photosynthesis is how plants use light to make their food.'},
+    ]
+  },
+  {
+    id:9,name:'Section 2.4',title:'Greek Root: phon (sound)',color:'s9',
+    questions:[
+      {q:'The band\'s lead singer held a _______.',options:['symphony','phonics','telephone','microphone'],answer:3,hint:'microphone = micro (small) + phone (sound) = makes small sounds bigger.'},
+      {q:'My little brother is learning to read with _______.',options:['megaphone','telephone','symphony','phonics'],answer:3,hint:'phonics = learning to read by connecting sounds to letters.'},
+      {q:'We heard a classical _______ at the concert hall.',options:['microphone','phonics','symphony','telephone'],answer:2,hint:'symphony = a long musical piece — lots of sounds together.'},
+      {q:'The lifeguard used a _______ to warn swimmers.',options:['microphone','phonics','symphony','megaphone'],answer:3,hint:'megaphone = mega (large) + phone (sound) = makes voice louder.'},
+      {q:'Grandma and I talk on the _______ every Sunday.',options:['symphony','microphone','megaphone','telephone'],answer:3,hint:'telephone = tele (far) + phone (sound) = sound from far away.'},
+      {q:'What does the root "phon" mean?',options:['light','far','sound','write'],answer:2,hint:'phon comes from Greek "phone" = sound or voice.'},
+      {q:'Which word means "a device that makes your voice louder"?',options:['phonics','symphony','telephone','microphone'],answer:3,hint:'micro (small) + phone (sound) = picks up small sounds.'},
+      {q:'Which word helps kids learn to read by connecting sounds to letters?',options:['telephone','symphony','megaphone','phonics'],answer:3,hint:'phonics = the study of sounds in reading.'},
+      {q:'The teacher used a ______ to teach letter sounds.',options:['phonics','symphony','megaphone','microphone'],answer:0,hint:'phonics = sound-letter connections for reading.'},
+      {q:'Which sentence uses "symphony" correctly?',options:['The symphony is a tiny portable speaker.','The symphony is a long piece of music played by an orchestra.','The symphony is a device that records sound.','The symphony is a letter-sound system.'],answer:1,hint:'A symphony is a long musical composition for an orchestra.'},
+    ]
+  },
+  {
+    id:10,name:'Section 2.5',title:'Greek Root: bio (life)',color:'s10',
+    questions:[
+      {q:'My favorite subject is _______ because I love learning about animals.',options:['biography','biosphere','antibiotic','biology'],answer:3,hint:'biology = bio (life) + logy (study of) = study of living things.'},
+      {q:'The library has a _______ of every U.S. president.',options:['biology','biosphere','antibiotic','biography'],answer:3,hint:'biography = bio (life) + graph (write) = written life story.'},
+      {q:'We must protect the _______ to keep all living things safe.',options:['antibiotic','biography','biology','biosphere'],answer:3,hint:'biosphere = bio (life) + sphere = the zone of life on Earth.'},
+      {q:'This plate is made from _______ materials — it turns into soil!',options:['antibiotic','biography','biosphere','biodegradable'],answer:3,hint:'biodegradable = bio (life) + degradable = broken down by living things.'},
+      {q:'The nurse said to finish all of my _______ medicine.',options:['biography','biosphere','biology','antibiotic'],answer:3,hint:'antibiotic = anti (against) + bio (life) = fights bacteria.'},
+      {q:'What does the root "bio" mean?',options:['sound','write','life','earth'],answer:2,hint:'bio comes from Greek "bios" = life.'},
+      {q:'Which word means "the study of living things"?',options:['biography','biosphere','antibiotic','biology'],answer:3,hint:'bio (life) + logy (study of) = biology.'},
+      {q:'Which word means "the part of Earth where life exists"?',options:['biology','antibiotic','biography','biosphere'],answer:3,hint:'bio (life) + sphere = biosphere.'},
+      {q:'In ______ class, we look at cells under a microscope.',options:['biography','biosphere','antibiotic','biology'],answer:3,hint:'biology is the science of living things.'},
+      {q:'A doctor might give you an ______ if you have a bacterial infection.',options:['biography','biosphere','biology','antibiotic'],answer:3,hint:'antibiotic = medicine that fights bacteria (living things).'},
+    ]
+  },
+  {
+    id:11,name:'Section 3.1',title:'Root: aqua (water)',color:'s11',
+    questions:[
+      {q:'The new _______ at the zoo has a giant octopus.',options:['aqueduct','aquifer','aquarius','aquarium'],answer:3,hint:'aquarium = a tank that holds water creatures.'},
+      {q:'Sea turtles are _______ reptiles.',options:['aquifer','aquarius','aqueduct','aquatic'],answer:3,hint:'aquatic = relating to water; living in water.'},
+      {q:'The old Roman _______ is still standing after 2,000 years.',options:['aquarium','aquatic','aquifer','aqueduct'],answer:3,hint:'aqueduct = a structure that carries water from place to place.'},
+      {q:'In astrology, _______ is the water carrier.',options:['aquarium','aquatic','aqueduct','aquarius'],answer:3,hint:'Aquarius is the zodiac sign represented by a water carrier.'},
+      {q:'The _______ under our town is running out of water.',options:['aquarium','aquatic','aquarius','aquifer'],answer:3,hint:'aquifer = an underground layer of rock that holds water.'},
+      {q:'What does the root "aqua" mean?',options:['earth','life','light','water'],answer:3,hint:'aqua comes from Latin "aqua" = water.'},
+      {q:'Which word means "a place to see marine life"?',options:['aqueduct','aquifer','aquatic','aquarium'],answer:3,hint:'aquarium = aqua (water) + arium (place).'},
+      {q:'Ducks are ______ birds because they swim in ponds.',options:['aquifer','aquarium','aqueduct','aquatic'],answer:3,hint:'aquatic = living or happening in water.'},
+      {q:'Which word means "relating to or living in water"?',options:['aquifer','aquarium','aqueduct','aquatic'],answer:3,hint:'aquatic = aqua (water) = of or relating to water.'},
+      {q:'The ancient ______ brought water to the city from the mountains.',options:['aquarium','aquatic','aquifer','aqueduct'],answer:3,hint:'aqueduct = aqua (water) + duct (lead/channel).'},
+    ]
+  },
+  {
+    id:12,name:'Section 3.2',title:'Root: geo (earth)',color:'s12',
+    questions:[
+      {q:'We are learning about different countries in _______ class.',options:['geology','geometry','geode','geography'],answer:3,hint:'geography = geo (earth) + graph (write) = study of Earth\'s places.'},
+      {q:'My rock collection includes a _______ that sparkles inside.',options:['geography','geology','geometry','geode'],answer:3,hint:'geode = a round rock with crystals inside.'},
+      {q:'The _______ of this area shows there are old volcanoes nearby.',options:['geometry','geography','geode','geology'],answer:3,hint:'geology = geo (earth) + logy (study) = study of rocks and Earth.'},
+      {q:'In _______, we learn about triangles, circles, and squares.',options:['geology','geography','geode','geometry'],answer:3,hint:'geometry = geo (earth) + metry (measure) = measuring shapes.'},
+      {q:'Iceland uses _______ power to generate electricity.',options:['geography','geology','geode','geothermal'],answer:3,hint:'geothermal = geo (earth) + thermal (heat) = heat from inside the Earth.'},
+      {q:'What does the root "geo" mean?',options:['water','life','earth','write'],answer:2,hint:'geo comes from Greek "ge" = earth.'},
+      {q:'Which word means "the study of rocks and Earth\'s structure"?',options:['geography','geometry','geode','geology'],answer:3,hint:'geo (earth) + logy (study of) = geology.'},
+      {q:'Which word means "the study of Earth\'s lands, features, and people"?',options:['geology','geometry','geode','geography'],answer:3,hint:'geo (earth) + graph (write) = geography.'},
+      {q:'A ______ is a round rock that has beautiful crystals inside.',options:['geology','geography','geometry','geode'],answer:3,hint:'Geode = geo (earth) + ode (way) = a rock formed inside the earth.'},
+      {q:'______ helps us understand maps and where places are located.',options:['geology','geode','geometry','geography'],answer:3,hint:'geography = study of places on Earth.'},
+    ]
+  },
+  {
+    id:13,name:'Section 3.3–3.5',title:'Roots: meter / micro / scope',color:'s13',
+    questions:[
+      {q:'When I was sick, Mom put a _______ under my tongue.',options:['speedometer','centimeter','odometer','thermometer'],answer:3,hint:'thermometer = thermo (heat) + meter (measure) = measures temperature.'},
+      {q:'There are 100 _______ in one meter.',options:['thermometers','speedometers','odometers','centimeters'],answer:3,hint:'centimeter = centi (hundred) + meter = one hundredth of a meter.'},
+      {q:'The driver watched the _______ to avoid going too fast.',options:['thermometer','centimeter','odometer','speedometer'],answer:3,hint:'speedometer = a tool that measures speed.'},
+      {q:'In science class, we looked at salt crystals under a ________.',options:['microphone','microchip','microbe','microscope'],answer:3,hint:'microscope = micro (small) + scope (look) = look at tiny things.'},
+      {q:'Some ________ are helpful, like the ones in yogurt.',options:['microphones','microchips','microscopes','microbes'],answer:3,hint:'microbe = micro (small) + be (life) = a tiny living thing.'},
+      {q:'What does the root "meter" mean?',options:['look','small','write','measure'],answer:3,hint:'meter comes from Greek "metron" = measure.'},
+      {q:'What does the root "micro" mean?',options:['far','measure','write','small'],answer:3,hint:'micro comes from Greek "mikros" = small.'},
+      {q:'What does the root "scope" mean?',options:['carry','look or see','small','measure'],answer:1,hint:'scope comes from Greek "skopein" = to look.'},
+      {q:'An astronomer uses a _______ to study stars and planets.',options:['microscope','kaleidoscope','stethoscope','telescope'],answer:3,hint:'telescope = tele (far) + scope (look) = look at far things.'},
+      {q:'The doctor used a _______ to listen to my heartbeat.',options:['telescope','periscope','kaleidoscope','stethoscope'],answer:3,hint:'stethoscope = stetho (chest) + scope (look/listen) = listen to the body.'},
+      {q:'I turned my _______ and saw colorful patterns change.',options:['telescope','microscope','stethoscope','kaleidoscope'],answer:3,hint:'kaleidoscope = kalos (beautiful) + scope (look) = looks at pretty patterns.'},
+      {q:'The submarine captain used a _______ to see the surface.',options:['stethoscope','microscope','telescope','periscope'],answer:3,hint:'periscope = peri (around) + scope (look) = see around corners.'},
+      {q:'To find the _______ of a square, add all four sides.',options:['thermometer','odometer','speedometer','perimeter'],answer:3,hint:'perimeter = peri (around) + meter (measure) = measure around the edges.'},
+    ]
+  },
+  {
+    id:14,name:'Section 4',title:'Roots: auto / form / dict / mit',color:'s1',
+    questions:[
+      {q:'The ______ sprinkler system turns on at the same time every day.',options:['automobile','autobiography','autograph','automatic'],answer:3,hint:'automatic = works by itself without human help.'},
+      {q:'She wrote an ______ about her adventures as a pilot.',options:['autograph','automobile','autopilot','autobiography'],answer:3,hint:'autobiography = auto (self) + bio (life) + graph (write).'},
+      {q:'The baseball player signed his ______ for the young fan.',options:['automobile','autobiography','autopilot','autograph'],answer:3,hint:'autograph = auto (self) + graph (write) = self-signature.'},
+      {q:'The marching band moved into a star ______.',options:['formula','uniform','reform','formation'],answer:3,hint:'formation = the shape or arrangement things are built into.'},
+      {q:'All players on the team wear the same ______.',options:['formula','formation','reform','uniform'],answer:3,hint:'uniform = uni (one) + form = one form/look for everyone.'},
+      {q:'I use a _______ to learn how to spell difficult words.',options:['predict','contradict','verdict','dictionary'],answer:3,hint:'dictionary = dict (say/word) + ary = a book of words.'},
+      {q:'I ______ it will rain tomorrow because the sky is dark.',options:['contradict','dictation','verdict','predict'],answer:3,hint:'predict = pre (before) + dict (say) = say before it happens.'},
+      {q:'After hearing the evidence, the jury gave their ______.',options:['dictation','predict','contradict','verdict'],answer:3,hint:'verdict = ver (true) + dict (say) = the true saying/decision.'},
+      {q:'Radios ______ sound through the air.',options:['admit','dismiss','mission','transmit'],answer:3,hint:'transmit = trans (across) + mit (send) = send across.'},
+      {q:'The teacher will ______ class when the bell rings.',options:['transmit','admit','mission','dismiss'],answer:3,hint:'dismiss = dis (away) + mis (send) = send away.'},
+      {q:'What does the root "auto" mean?',options:['life','water','self','write'],answer:2,hint:'auto comes from Greek "autos" = self.'},
+      {q:'What does the root "dict" mean?',options:['carry','say or word','build','light'],answer:1,hint:'dict comes from Latin "dicere" = to say.'},
+      {q:'What does the root "mit/mis" mean?',options:['look','write','send','measure'],answer:2,hint:'mit/mis comes from Latin "mittere" = to send.'},
+    ]
+  },
+  {
+    id:15,name:'Mastery Test',title:'All Root Words',color:'s-mastery',
+    questions:[
+      {q:'What does the root "port" mean?',options:['look','carry','write','far'],answer:1,hint:'port = carry (transport, export, import).'},
+      {q:'Which word means "to look closely at something"?',options:['respect','inspect','suspect','spectacle'],answer:1,hint:'in- + spect (look) = inspect = look carefully inside.'},
+      {q:'What does the root "tele" mean?',options:['far','water','small','life'],answer:0,hint:'tele = far (telescope, telephone, television).'},
+      {q:'Which word means "the written story of a person\'s life"?',options:['geography','photography','autobiography','biography'],answer:3,hint:'bio (life) + graph (write) = biography.'},
+      {q:'What does the root "aqua" mean?',options:['earth','life','water','light'],answer:2,hint:'aqua = water (aquarium, aquatic, aqueduct).'},
+      {q:'Which word means "the study of rocks and Earth"?',options:['geography','geometry','geothermal','geology'],answer:3,hint:'geo (earth) + logy (study) = geology.'},
+      {q:'What does the root "micro" mean?',options:['small','large','far','measure'],answer:0,hint:'micro = small (microscope, microbe, microchip).'},
+      {q:'Which word means "to say what will happen before it happens"?',options:['contradict','predict','dictate','verdict'],answer:1,hint:'pre (before) + dict (say) = predict.'},
+      {q:'What does the root "auto" mean?',options:['self','water','build','shape'],answer:0,hint:'auto = self (automatic, autobiography, autograph).'},
+      {q:'Which word means "to send a message from one place to another"?',options:['admit','permit','transmit','dismiss'],answer:2,hint:'trans (across) + mit (send) = transmit.'},
+      {q:'A frog is an ______ animal because it lives near water.',options:['automatic','aquatic','aquifer','acoustic'],answer:1,hint:'aquatic = aqua (water) = living in or near water.'},
+      {q:'The school expects all students to wear a ______.',options:['formation','formula','transform','uniform'],answer:3,hint:'uni (one) + form = one look for everyone.'},
+      {q:'The pilot turned on the ______ so the plane could fly itself.',options:['autobiography','telescope','autograph','autopilot'],answer:3,hint:'auto (self) + pilot = flies itself.'},
+      {q:'Before cell phones, people sent important news by ______.',options:['telegram','telescope','telephone','television'],answer:0,hint:'tele (far) + gram (written message) = telegram.'},
+      {q:'The ______ showed the car was going 60 miles per hour.',options:['odometer','thermometer','centimeter','speedometer'],answer:3,hint:'speedo + meter (measure) = measures speed.'},
+    ]
+  }
+];
+
+let state={screen:'menu',sectionIndex:null,questions:[],current:0,answered:false,hintUsed:false,points:0,correct:0,wrong:0};
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function prepareQuestions(idx){
+  const raw=sections[idx].questions;
+  const shuffledQs=shuffle(raw);
+  return shuffledQs.map(q=>{
+    const correctText=q.options[q.answer];
+    const shuffledOpts=shuffle(q.options);
+    const newIdx=shuffledOpts.indexOf(correctText);
+    return{...q,options:shuffledOpts,answer:newIdx};
+  });
+}
+
+function render(){
+  const app=document.getElementById('app');
+  if(state.screen==='menu') app.innerHTML=renderMenu();
+  else if(state.screen==='quiz') app.innerHTML=renderQuiz();
+  else if(state.screen==='end') app.innerHTML=renderEnd();
+  attachEvents();
+}
+
+function renderMenu(){
+  return`<div class="brand">Agarutan Print</div>
+    <div class="menu-title">What Are Root Words?<br>Quiz</div>
+    <div class="menu-sub">Choose a section to begin</div>
+    ${sections.map((s,i)=>`<button class="section-btn ${s.color}" data-start="${i}"><span class="sec-label">${s.name}</span>${s.title}</button>`).join('')}
+    <div class="menu-tip">💡 Questions shuffle every time you restart</div>`;
+}
+
+function renderQuiz(){
+  const q=state.questions[state.current];
+  const total=state.questions.length;
+  const pct=(state.current/total)*100;
+  const section=sections[state.sectionIndex];
+  return`<div class="quiz-header">
+    <div class="quiz-section-name">${section.name}: ${section.title}</div>
+    <button class="exit-btn" id="exitBtn">✕ Exit</button>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-pill">🏆 <span>${state.points}</span> pts</div>
+    <div class="stat-pill">✅ <span>${state.correct}</span></div>
+    <div class="stat-pill">❌ <span>${state.wrong}</span></div>
+  </div>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+  <div class="q-count">Question ${state.current+1} of ${total}</div>
+  <div class="q-text">${q.q}</div>
+  <div class="options" id="opts">
+    ${q.options.map((o,i)=>`<button class="opt-btn" data-idx="${i}">${o}</button>`).join('')}
+  </div>
+  <div class="hint-row">
+    <button class="hint-btn" id="hintBtn">💡 Hint (−5 pts)</button>
+    <span class="hint-text" id="hintText">${q.hint}</span>
+  </div>
+  <div class="feedback" id="feedback"></div>
+  <button class="next-btn" id="nextBtn">${state.current+1<total?'Next Question →':'See Results'}</button>`;
+}
+
+function renderEnd(){
+  const section=sections[state.sectionIndex];
+  const total=state.questions.length;
+  const pct=Math.round((state.correct/total)*100);
+  const passed=pct>=70;
+  const isLastSection=state.sectionIndex===sections.length-1;
+  let titleText='',trophyEmoji='';
+  if(passed){
+    if(pct===100){titleText='🏆 Spectacular!';trophyEmoji='🏆';}
+    else if(pct>=85){titleText='⭐ Excellent!';trophyEmoji='🌟';}
+    else{titleText='🌟 Great Job!';trophyEmoji='🎉';}
+  }
+  const showReview=passed&&isLastSection&&srcParam;
+  let reviewHTML='';
+  if(showReview){
+    let btns='';
+    if(srcParam==='etsy'){btns=`<a class="review-btn etsy" href="https://www.etsy.com/your/purchases" target="_blank">Review This Resource Bundle</a>`;}
+    else if(srcParam==='amazon'){btns=`<a class="review-btn amazon" href="https://www.amazon.com/review/create-review?asin=${PAPERBACK_ASIN}" target="_blank">📗 Review Paperback</a><a class="review-btn amazon" href="https://www.amazon.com/review/create-review?asin=${HARDCOVER_ASIN}" target="_blank">📘 Review Hardcover</a>`;}
+    reviewHTML=`<div class="review-box">
+      <div class="review-box-notice">🔒 Notice: For Parents &amp; Educators</div>
+      <h3>How did you like this complete resource bundle?</h3>
+      <p>Thank you for choosing <strong>Agarutan Print!</strong> We hope this combination of printable worksheets, the digital fillable PDF, and the interactive quiz bonus is helping to build your student's skills.</p>
+      <p>If this comprehensive resource bundle added value to your student's learning experience, please take a brief moment to share your feedback. Your review helps us continue creating high-quality learning assets!</p>
+      <div class="review-btns">${btns}</div>
+    </div>`;
+  }
+  if(passed){
+    return`<div class="end-screen">
+      <div class="trophy">${trophyEmoji}</div>
+      <div class="stars-row" id="starsRow">${[0,1,2,3,4].map(i=>`<span class="star" id="star${i}">⭐</span>`).join('')}</div>
+      <div class="end-title">${titleText}</div>
+      <div class="end-sub">You scored ${pct}% on ${section.title}</div>
+      <div class="score-pills">
+        <div class="score-pill pts">🏆 ${state.points} pts</div>
+        <div class="score-pill correct-pill">✅ ${state.correct} correct</div>
+        <div class="score-pill wrong-pill">❌ ${state.wrong} wrong</div>
+        <div class="score-pill pct">🎯 ${pct}%</div>
+      </div>
+      <div class="end-btns">
+        <button class="end-btn primary" id="tryAgainBtn">🔄 Try Again</button>
+        <button class="end-btn secondary" id="menuBtn">🏠 Menu</button>
+      </div>
+      ${reviewHTML}
+    </div>`;
+  }else{
+    return`<div class="end-screen">
+      <div class="encourage-icon">💪</div>
+      <div class="end-title">Keep Practising!</div>
+      <div class="end-sub">You scored ${pct}% — aim for 70% to pass. You have got this!</div>
+      <div class="score-pills">
+        <div class="score-pill pts">🏆 ${state.points} pts</div>
+        <div class="score-pill correct-pill">✅ ${state.correct} correct</div>
+        <div class="score-pill wrong-pill">❌ ${state.wrong} wrong</div>
+        <div class="score-pill pct">🎯 ${pct}%</div>
+      </div>
+      <div class="end-btns">
+        <button class="end-btn primary" id="tryAgainBtn">🔄 Try Again</button>
+        <button class="end-btn secondary" id="menuBtn">🏠 Menu</button>
+      </div>
+    </div>`;
+  }
+}
+
+function attachEvents(){
+  if(state.screen==='menu'){
+    document.querySelectorAll('[data-start]').forEach(btn=>{
+      btn.addEventListener('click',()=>startSection(parseInt(btn.dataset.start)));
+    });
+  }
+  if(state.screen==='quiz'){
+    document.getElementById('exitBtn').addEventListener('click',()=>{
+      if(confirm('Exit to menu? Your progress will be lost.')){state.screen='menu';render();}
+    });
+    document.querySelectorAll('.opt-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{if(!state.answered)selectAnswer(parseInt(btn.dataset.idx));});
+    });
+    document.getElementById('hintBtn').addEventListener('click',()=>{
+      if(state.answered||state.hintUsed)return;
+      state.hintUsed=true;
+      document.getElementById('hintBtn').disabled=true;
+      document.getElementById('hintBtn').style.opacity='0.5';
+      document.getElementById('hintText').style.display='inline';
+    });
+    document.getElementById('nextBtn').addEventListener('click',nextQuestion);
+  }
+  if(state.screen==='end'){
+    const tb=document.getElementById('tryAgainBtn');
+    const mb=document.getElementById('menuBtn');
+    if(tb)tb.addEventListener('click',()=>startSection(state.sectionIndex));
+    if(mb)mb.addEventListener('click',()=>{state.screen='menu';render();});
+  }
+}
+
+function startSection(idx){
+  state={screen:'quiz',sectionIndex:idx,questions:prepareQuestions(idx),current:0,answered:false,hintUsed:false,points:0,correct:0,wrong:0};
+  render();
+}
+
+function selectAnswer(chosen){
+  state.answered=true;
+  const q=state.questions[state.current];
+  const isCorrect=chosen===q.answer;
+  if(isCorrect){state.points+=state.hintUsed?5:10;state.correct++;}
+  else{state.wrong++;}
+  document.querySelectorAll('.opt-btn').forEach((btn,i)=>{
+    btn.disabled=true;
+    if(i===q.answer)btn.classList.add('correct');
+    else if(i===chosen&&!isCorrect)btn.classList.add('wrong');
+  });
+  const fb=document.getElementById('feedback');
+  if(isCorrect){fb.className='feedback correct';fb.textContent=state.hintUsed?'Correct! (+5 pts — hint used)':'Correct! (+10 pts)';}
+  else{fb.className='feedback wrong';fb.textContent=`The correct answer is: "${q.options[q.answer]}"`;}
+  fb.style.display='block';
+  document.getElementById('nextBtn').style.display='block';
+}
+
+function nextQuestion(){
+  state.current++;
+  if(state.current>=state.questions.length){
+    state.screen='end';render();
+    const pct=Math.round((state.correct/state.questions.length)*100);
+    if(pct>=70){
+      const numStars=pct===100?5:pct>=85?4:3;
+      for(let i=0;i<numStars;i++){
+        setTimeout(()=>{const el=document.getElementById('star'+i);if(el)el.classList.add('pop');},200+i*180);
+      }
+    }
+  }else{
+    state.answered=false;state.hintUsed=false;render();
+  }
+}
+
+render();
+</script>
+</body>
+</html>
